@@ -1,5 +1,4 @@
-# 开发仓 podspec：供 release-framework / pack-demo 读取 s.version。
-# CocoaPods 集成请使用 GitHub 发布仓 podspec：https://github.com/trs-mobile/TRSAnalytics
+# 对外 CocoaPods 发布仓 Podspec。
 Pod::Spec.new do |s|
 
     s.name         = 'TRSAnalytics'
@@ -24,6 +23,10 @@ Pod::Spec.new do |s|
     }
 
     s.vendored_frameworks = 'TRSAnalytics/TRSAnalytics.xcframework'
+    # The static XCFramework is linked, not embedded. Copy its shared manifest via a resource bundle.
+    s.resource_bundles = {
+      'TRSAnalyticsPrivacy' => ['TRSAnalytics/TRSAnalytics.xcframework/ios-arm64/TRSAnalytics.framework/PrivacyInfo.xcprivacy']
+    }
     s.pod_target_xcconfig = { 'GENERATE_INFOPLIST_FILE' => 'YES' }
     s.user_target_xcconfig = { 'GENERATE_INFOPLIST_FILE' => 'YES' }
 

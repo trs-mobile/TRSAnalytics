@@ -9,12 +9,14 @@
 
 本分支只包含 3.0.0 XCFramework。旧单体 Framework 请使用对应的历史版本标签，不要与新版混合引用。
 
+CocoaPods 集成会将 SDK 隐私清单复制到宿主 App 的 `TRSAnalyticsPrivacy.bundle`。手动链接 XCFramework 时，请在宿主归档中检查 SDK 隐私清单确已随 App 打包；若未自动携带，使用独立资源 Bundle 打包 XCFramework 切片中的 `PrivacyInfo.xcprivacy`，不要覆盖宿主自己的隐私清单。
+
 **更新日志:**
 
-**3.0.0 2026.10.23**
-1. 正式发布三端统一 `TRSAnalytics` 门面与 `initialize + startCollect` 两阶段隐私初始化；
+**3.0.0（发布候选）**
+1. 提供三端统一 `TRSAnalytics` 门面与 `initialize + startCollect` 两阶段隐私初始化；
 2. 旧 Objective-C API 保持兼容并增加带替代方法的软弃用提示；
-3. 发布格式统一为 XCFramework，内含 Privacy Manifest；
+3. 发布格式统一为 XCFramework，内含 Privacy Manifest；通过 CocoaPods 集成会将清单打入宿主 App；
 4. 最低系统版本提高至 iOS 12.0；
 5. CocoaPods 发布 tag 与 Podspec 版本统一为 `3.0.0`。
 6. 修复 BFWM-31 同类风险：应用与页面仅累计真实前台时段，系统校时不再改变时长。
