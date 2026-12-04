@@ -1,19 +1,25 @@
 # TRSAnalytics
 **TRS网脉移动统计SDK**
 
-**集成文档：** https://my.feishu.cn/wiki/FhvVwCQ69i4uu9kN9C3cqk7jnTg
+**对外集成文档：** [iOS 集成文档](https://my.feishu.cn/wiki/CSKuwozsIifTe8kSdSAcHsBTnRe) · [三端旧 API 迁移指南](https://my.feishu.cn/wiki/GeszwNiTuifZgnk945pcfvZcnqc)
 
 当前发布产物为 **XCFramework**，同时支持真机、Intel Simulator 和 Apple Silicon Simulator。
 
-当前正式候选版本：**3.0.0**；最低支持 **iOS 12.0**。
+当前正式版本：**3.0.0**；最低支持 **iOS 12.0**。
 
-本分支只包含 3.0.0 XCFramework。旧单体 Framework 请使用对应的历史版本标签，不要与新版混合引用。
+CocoaPods 请固定正式标签：
+
+```ruby
+pod 'TRSAnalytics', :git => 'https://github.com/trs-mobile/TRSAnalytics.git', :tag => '3.0.0'
+```
+
+旧单体 Framework 请使用对应的历史版本标签，不要与新版混合引用。
 
 CocoaPods 集成会将 SDK 隐私清单复制到宿主 App 的 `TRSAnalyticsPrivacy.bundle`。手动链接 XCFramework 时，请在宿主归档中检查 SDK 隐私清单确已随 App 打包；若未自动携带，使用独立资源 Bundle 打包 XCFramework 切片中的 `PrivacyInfo.xcprivacy`，不要覆盖宿主自己的隐私清单。
 
 **更新日志:**
 
-**3.0.0（发布候选）**
+**3.0.0（2026-12-03 正式发布）**
 1. 提供三端统一 `TRSAnalytics` 门面与 `initialize + startCollect` 两阶段隐私初始化；
 2. 旧 Objective-C API 保持兼容并增加带替代方法的软弃用提示；
 3. 发布格式统一为 XCFramework，内含 Privacy Manifest；通过 CocoaPods 集成会将清单打入宿主 App；
